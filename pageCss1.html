@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دورة CSS المتكاملة</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.24.1/themes/prism-tomorrow.min.css">
+    <style>
+        :root {
+            --primary-color: #2965f1;
+            --secondary-color: #6699ff;
+            --dark-bg: #1a1a1a;
+            --light-text: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--light-text);
+            line-height: 1.8;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        header {
+            text-align: center;
+            padding: 2rem 0;
+            border-bottom: 2px solid rgba(255,255,255,0.1);
+        }
+
+        .lesson-section {
+            background: rgba(0,0,0,0.7);
+            margin: 1.5rem 0;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.1);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .section-header {
+            padding: 1.5rem;
+            background: rgba(255,255,255,0.05);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.3s ease;
+        }
+
+        .section-header:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        .section-header h2 {
+            margin: 0;
+            font-size: 1.4rem;
+        }
+
+        .toggle-icon {
+            font-size: 1.2rem;
+            transition: transform 0.3s ease;
+        }
+
+        .section-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .lesson-section.active .section-content {
+            max-height: 3000px;
+            padding: 1.5rem;
+        }
+
+        .lesson-section.active .toggle-icon {
+            transform: rotate(180deg);
+        }
+
+        .code-example {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .code-editor, .output-preview {
+            background: var(--dark-bg);
+            padding: 1rem;
+            border-radius: 8px;
+            height: 300px;
+            overflow-y: auto;
+        }
+
+        .code-editor textarea {
+            width: 100%;
+            height: 100%;
+            background: transparent;
+            border: none;
+            color: #fff;
+            resize: none;
+            font-family: monospace;
+            direction: ltr;
+        }
+
+        .output-preview {
+            border: 2px solid var(--primary-color);
+        }
+
+        .copy-btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 0.5rem 0;
+        }
+
+        pre {
+            background: var(--dark-bg);
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            overflow-x: auto;
+        }
+
+        code {
+            color: #7fffd4;
+            font-family: monospace;
+        }
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 12px;
+            padding: 0.75rem;
+            min-width: 250px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            border: 1px solid rgba(71, 85, 105, 0.2);
+            max-height: 60vh; /* تحديد ارتفاع أقصى */
+            overflow-y: auto; /* تفعيل التمرير الرأسي */
+            z-index: 1001;
+            direction: ltr; /* اتجاه التمرير من اليسار */
+            right: 0;
+            top: 120%;
+        }
+
+        .dropdown-menu.show {
+            display: block;
+            animation: slideIn 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* تخصيص شريط التمرير */
+        .dropdown-menu::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .dropdown-menu::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.3);
+            border-radius: 4px;
+        }
+
+        .dropdown-menu::-webkit-scrollbar-thumb {
+            background-color: #60A5FA;
+            border-radius: 4px;
+            border: 2px solid rgba(15, 23, 42, 0.3);
+        }
+
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .navbar {
+            backdrop-filter: blur(20px);
+            padding: 1rem 2rem;
+            display: flex;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            gap: 1.5rem;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+            pointer-events: none; 
+        }
+
+        .navbar > * {
+            pointer-events: auto;
+        }
+
+        .nav-left {
+            order: 1;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-left: auto;
+        }
+
+        .nav-center {
+            order: 2;
+            flex: 1;
+            max-width: 600px;
+            margin: 0 1.5rem;
+        }
+
+        .nav-right {
+            order: 3;
+            display: flex;
+            gap: 1rem;
+            margin-right: auto;
+        }
+        .auth-btn {
+            padding: 0.8rem 1.5rem;
+            border: 1px solid rgba(96, 165, 250, 0.3);
+            border-radius: 30px;
+            color: #60A5FA;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .auth-btn:hover {
+            background: rgba(96, 165, 250, 0.2);
+            transform: translateY(-1px);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            .code-example {
+                grid-template-columns: 1fr;
+            }
+            .section-header h2 {
+                font-size: 1.2rem;
+            }
+            .navbar {
+                flex-wrap: wrap;
+                padding: 1rem;
+            }
+            
+            .nav-center {
+                order: 3;
+                width: 100%;
+                margin: 1rem 0 0 0;
+            }
+            
+            .nav-left,
+            .nav-right {
+                margin: 0;
+            }
+        }
+        .menu-item {
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: #CBD5E1;
+            font-size: 0.95rem;
+            direction: rtl; /* اتجاه النص إلى اليمين */
+            text-align: right;
+            white-space: nowrap;
+        }
+
+        .menu-item:hover {
+            background: rgba(96, 165, 250, 0.1);
+            color: #60A5FA;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-left">
+            <div class="dropdown">
+                <button class="auth-btn dropdown-trigger" onclick="toggleDropdown(event)">
+                    <i class="fas fa-ellipsis-v"></i> All Languages
+                </button>
+                <div class="dropdown-menu">
+                    <div class="menu-item" onclick="window.location.href='pageHTML1.html'">HTML</div>
+                    <div class="menu-item" onclick="window.location.href='pageCss1.html'">CSS</div>
+                    <div class="menu-item" onclick="window.location.href='pageJS1.html'">JavaScript</div>
+                    <div class="menu-item" onclick="window.location.href='pageJava1.html'">Java</div>
+                    <div class="menu-item" onclick="window.location.href='pageReact1.html'">React</div>
+                    <div class="menu-item" onclick="window.location.href='pageGo1.html'">Go</div>
+                    <div class="menu-item" onclick="window.location.href='pageC1.html'">C</div>
+                    <div class="menu-item" onclick="window.location.href='pageCsharp1.html'">C#</div>
+                    <div class="menu-item" onclick="window.location.href='pageC++1.html'">C++</div>
+                    <div class="menu-item" onclick="window.location.href='pageSql1.html'">SQL</div>
+                    <div class="menu-item" onclick="window.location.href='pagePhp1.html'">PHP</div>
+                    <div class="menu-item" onclick="window.location.href='pagePython1.html'">Python</div>
+                    <div class="menu-item" onclick="window.location.href='pageBootstrap1.html'">Bootstrap</div>
+                    <div class="menu-item" onclick="window.location.href='pageMySql1.html'">MySQL</div>
+                    <div class="menu-item" onclick="window.location.href='pageTypeScript1.html'">TypeScript</div>
+                </div>
+            </div> </div>
+            <div class="nav-right">
+                <div class="dropdown">
+                    <button class="auth-btn dropdown-trigger" onclick="toggleDropdown(event)">
+                        <i class="fas fa-ellipsis-v"></i> Go To
+                    </button>
+                    <div class="dropdown-menu">
+                        <div class="menu-item" onclick="window.location.href='CompetencesPage.html'">Main Menu</div>
+                        <div class="menu-item" onclick="window.location.href='full-StackRodeMap.html'">Full-Stack RodeMap</div>
+                        <div class="menu-item" onclick="window.location.href='project code.html'">All Languades</div>
+                        <div class="menu-item" onclick="window.location.href='OOPPage.html'">OOP Languages</div>
+                        <div class="menu-item" onclick="window.location.href='DataBasePage.html'">DataBase Languages</div>
+                    </div></div></div>
+            
+            
+                <div class="nav-right">
+                    <div class="dropdown">
+                        <button class="auth-btn dropdown-trigger" onclick="toggleDropdown(event)">
+                            <i class="fas fa-ellipsis-v"></i> RodeMap
+                        </button>
+                        <div class="dropdown-menu">
+                            <div class="menu-item" onclick="window.location.href='pageHTMLRodeMap.html'">HTML</div>
+                            <div class="menu-item" onclick="window.location.href='pageCssRodeMap.html'">CSS</div>
+                            <div class="menu-item" onclick="window.location.href='pageJSRodeMap.html'">JavaScript</div>
+                            <div class="menu-item" onclick="window.location.href='pageJavaRodMap.html'">Java</div>
+                            <div class="menu-item" onclick="window.location.href='pageReactRodeMap.html'">React</div>
+                            <div class="menu-item" onclick="window.location.href='pageGoRodeMap.html'">Go</div>
+                            <div class="menu-item" onclick="window.location.href='pageCRodeMap.html'">C</div>
+                            <div class="menu-item" onclick="window.location.href='pageCsharpRodeMap.html'">C#</div>
+                            <div class="menu-item" onclick="window.location.href='pageC++RodeMap.html'">C++</div>
+                            <div class="menu-item" onclick="window.location.href='pageSqlRodeMap.html'">SQL</div>
+                            <div class="menu-item" onclick="window.location.href='pagePhpRodeMap.html'">PHP</div>
+                            <div class="menu-item" onclick="window.location.href='pagePythonRodeMap.html'">Python</div>
+                            <div class="menu-item" onclick="window.location.href='pageBootstrapRodeMap.html'">Bootstrap</div>
+                            <div class="menu-item" onclick="window.location.href='pageMySqlRodeMap.html'">MySQL</div>
+                            <div class="menu-item" onclick="window.location.href='pageTypeScriptRodeMap.html'">TypeScript</div>
+                        </div>
+                    </div> </div></nav>
+    <div class="container">
+        <header>
+            <h1>الدورة الشاملة لتعليم CSS</h1>
+            <p>تعلم من خلال التطبيق العملي مع أمثلة تفاعلية</p>
+        </header>
+
+        <!-- الأساسيات -->
+        <section class="lesson-section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>الأساسيات</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <pre><code class="language-css">/* تنسيق العناصر */
+selector {
+    property: value;
+}</code></pre>
+                
+                <div class="code-example">
+                    <div class="code-editor">
+                        <button class="copy-btn">نسخ الكود</button>
+                        <textarea>h1 {
+    color: #ffffff;
+    text-align: center;
+    font-size: 2.5em;
+}</textarea>
+                    </div>
+                    <div class="output-preview">
+                        <iframe srcdoc="<style>h1 {color: #fff; text-align: center; font-size: 2.5em;}</style><h1>عنوان مخصص</h1>"></iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- التحديدات -->
+        <section class="lesson-section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>التحديدات</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <pre><code class="language-css">.class { /* تنسيقات الصف */ }
+#id { /* تنسيقات المعرف */ }
+element { /* تنسيقات العنصر */ }</code></pre>
+                
+                <div class="code-example">
+                    <div class="code-editor">
+                        <button class="copy-btn">نسخ الكود</button>
+                        <textarea>.special-text {
+    color: #ff6b6b;
+    font-weight: bold;
+    text-decoration: underline;
+}</textarea>
+                    </div>
+                    <div class="output-preview">
+                        <iframe srcdoc="<style>.special-text {color: #ff6b6b; font-weight: bold; text-decoration: underline;}</style><p class='special-text'>نص مميز</p>"></iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- نموذج الصندوق -->
+        <section class="lesson-section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>نموذج الصندوق</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <pre><code class="language-css">.box {
+    width: 200px;
+    padding: 20px;
+    margin: 15px;
+    border: 2px solid #fff;
+}</code></pre>
+                
+                <div class="code-example">
+                    <div class="code-editor">
+                        <button class="copy-btn">نسخ الكود</button>
+                        <textarea>.custom-box {
+    width: 150px;
+    height: 150px;
+    background: #2E8B57;
+    border-radius: 10px;
+    margin: 20px auto;
+}</textarea>
+                    </div>
+                    <div class="output-preview">
+                        <iframe srcdoc="<style>.custom-box {width:150px;height:150px;background:#2E8B57;border-radius:10px;margin:20px auto;}</style><div class='custom-box'></div>"></iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Flexbox -->
+        <section class="lesson-section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>Flexbox</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <pre><code class="language-css">.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}</code></pre>
+                
+                <div class="code-example">
+                    <div class="code-editor">
+                        <button class="copy-btn">نسخ الكود</button>
+                        <textarea>.flex-container {
+    display: flex;
+    gap: 10px;
+    padding: 20px;
+    background: #1E293B;
+}
+
+.flex-item {
+    padding: 15px;
+    background: #2965f1;
+}</textarea>
+                    </div>
+                    <div class="output-preview">
+                        <iframe srcdoc="<style>
+                            .flex-container {display:flex;gap:10px;padding:20px;background:#1E293B;}
+                            .flex-item {padding:15px;background:#2965f1;}
+                        </style>
+                        <div class='flex-container'>
+                            <div class='flex-item'>1</div>
+                            <div class='flex-item'>2</div>
+                            <div class='flex-item'>3</div>
+                        </div>"></iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Grid -->
+        <section class="lesson-section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>CSS Grid</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <pre><code class="language-css">.grid-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}</code></pre>
+                
+                <div class="code-example">
+                    <div class="code-editor">
+                        <button class="copy-btn">نسخ الكود</button>
+                        <textarea>.grid-layout {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 15px;
+    padding: 20px;
+}
+
+.grid-item {
+    background: #4682B4;
+    padding: 20px;
+}</textarea>
+                    </div>
+                    <div class="output-preview">
+                        <iframe srcdoc="<style>
+                            .grid-layout {display:grid;grid-template-columns:1fr 2fr;gap:15px;padding:20px;}
+                            .grid-item {background:#4682B4;padding:20px;}
+                        </style>
+                        <div class='grid-layout'>
+                            <div class='grid-item'>1</div>
+                            <div class='grid-item'>2</div>
+                        </div>"></iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- التحريك -->
+        <section class="lesson-section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>التحريك</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <pre><code class="language-css">@keyframes example {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.element {
+    animation: example 2s infinite;
+}</code></pre>
+                
+                <div class="code-example">
+                    <div class="code-editor">
+                        <button class="copy-btn">نسخ الكود</button>
+                        <textarea>.animated-box {
+    width: 100px;
+    height: 100px;
+    background: #ff6b6b;
+    animation: rotate 3s infinite;
+}
+
+@keyframes rotate {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}</textarea>
+                    </div>
+                    <div class="output-preview">
+                        <iframe srcdoc="<style>
+                            .animated-box {width:100px;height:100px;background:#ff6b6b;animation:rotate 3s infinite;}
+                            @keyframes rotate {0%{transform:rotate(0)}100%{transform:rotate(360deg)}}
+                        </style>
+                        <div class='animated-box'></div>"></iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- التصميم المتجاوب -->
+        <section class="lesson-section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>التصميم المتجاوب</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <pre><code class="language-css">@media (max-width: 768px) {
+    .container {
+        padding: 10px;
+    }
+}</code></pre>
+                
+                <div class="code-example">
+                    <div class="code-editor">
+                        <button class="copy-btn">نسخ الكود</button>
+                        <textarea>.responsive-box {
+    width: 80%;
+    height: 200px;
+    background: #2E8B57;
+    margin: 0 auto;
+}
+
+@media (max-width: 600px) {
+    .responsive-box {
+        width: 95%;
+        height: 150px;
+    }
+}</textarea>
+                    </div>
+                    <div class="output-preview">
+                        <iframe srcdoc="<style>
+                            .responsive-box {width:80%;height:200px;background:#2E8B57;margin:0 auto;}
+                            @media (max-width:600px) {.responsive-box {width:95%;height:150px;}}
+                        </style>
+                        <div class='responsive-box'></div>"></iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.24.1/prism.min.js"></script>
+    <script>
+          function toggleDropdown(event) {
+            event.stopPropagation();
+            const dropdown = event.target.closest('.dropdown').querySelector('.dropdown-menu');
+            dropdown.classList.toggle('show');
+        }
+
+        document.addEventListener('click', (event) => {
+            const isTrigger = event.target.closest('.dropdown-trigger');
+            const isDropdown = event.target.closest('.dropdown-menu');
+            
+            if (!isTrigger && !isDropdown) {
+                document.querySelectorAll('.dropdown-menu').forEach(dropdown => {
+                    dropdown.classList.remove('show');
+                });
+            }
+        });
+        function toggleSection(header) {
+            const section = header.parentElement;
+            section.classList.toggle('active');
+        }
+
+        document.querySelectorAll('.copy-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const code = btn.nextElementSibling.value;
+                navigator.clipboard.writeText(code);
+                btn.textContent = 'تم النسخ!';
+                setTimeout(() => btn.textContent = 'نسخ الكود', 2000);
+            });
+        });
+
+        document.querySelectorAll('textarea').forEach(editor => {
+            editor.addEventListener('input', function() {
+                const iframe = this.closest('.code-example').querySelector('iframe');
+                iframe.srcdoc = this.value;
+            }); 
+        });
+        document.addEventListener('click', (e) => {
+                if (!e.target.closest('.lesson-section')) {
+                    document.querySelectorAll('.lesson-section').forEach(section => {
+                        section.classList.remove('active');
+                    });
+                }
+            });
+    </script>
+</body>
+</html>

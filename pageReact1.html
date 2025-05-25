@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دورة React المتكاملة</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #8B4513;
+            --secondary-color: #D2691E;
+            --dark-bg: #1a1a1a;
+            --light-text: #FFF8DC;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--light-text);
+            line-height: 1.8;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        header {
+            text-align: center;
+            padding: 2rem 0;
+            border-bottom: 2px solid rgba(255,248,220,0.2);
+        }
+
+        .lesson-section {
+            background: rgba(0,0,0,0.6);
+            padding: 1rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+            backdrop-filter: blur(8px);
+            transition: all 0.3s ease;
+        }
+
+        .lesson-section h2 {
+            cursor: pointer;
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .lesson-section h2::after {
+            content: "▼";
+            font-size: 0.8em;
+            transition: transform 0.3s ease;
+        }
+
+        .lesson-section.expanded h2::after {
+            transform: rotate(180deg);
+        }
+
+        .section-content {
+            display: none;
+            padding-top: 1rem;
+        }
+
+        .lesson-section.expanded .section-content {
+            display: block;
+        }
+
+        .code-example {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .code-editor, .output-preview {
+            background: var(--dark-bg);
+            padding: 1rem;
+            border-radius: 8px;
+            height: 400px;
+            overflow-y: auto;
+        }
+
+        .code-editor textarea {
+            width: 100%;
+            height: 100%;
+            background: transparent;
+            border: none;
+            color: #fff;
+            resize: none;
+            font-family: monospace;
+        }
+
+        .output-preview {
+            border: 2px solid var(--primary-color);
+        }
+
+        .buttons {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .copy-btn, .run-btn {
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .copy-btn {
+            background: var(--secondary-color);
+            color: white;
+        }
+
+        .run-btn {
+            background: #228B22;
+            color: white;
+        }
+
+        pre {
+            background: var(--dark-bg);
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            overflow-x: auto;
+        }
+
+        code {
+            color: #FFD700;
+            font-family: monospace;
+        }
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 12px;
+            padding: 0.75rem;
+            min-width: 250px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            border: 1px solid rgba(71, 85, 105, 0.2);
+            max-height: 60vh; /* تحديد ارتفاع أقصى */
+            overflow-y: auto; /* تفعيل التمرير الرأسي */
+            z-index: 1001;
+            direction: ltr; /* اتجاه التمرير من اليسار */
+            right: 0;
+            top: 120%;
+        }
+
+        .dropdown-menu.show {
+            display: block;
+            animation: slideIn 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* تخصيص شريط التمرير */
+        .dropdown-menu::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .dropdown-menu::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.3);
+            border-radius: 4px;
+        }
+
+        .dropdown-menu::-webkit-scrollbar-thumb {
+            background-color: #60A5FA;
+            border-radius: 4px;
+            border: 2px solid rgba(15, 23, 42, 0.3);
+        }
+
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .navbar {
+            backdrop-filter: blur(20px);
+            padding: 1rem 2rem;
+            display: flex;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            gap: 1.5rem;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+            pointer-events: none; 
+        }
+
+        .navbar > * {
+            pointer-events: auto;
+        }
+
+        .nav-left {
+            order: 1;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-left: auto;
+        }
+
+        .nav-center {
+            order: 2;
+            flex: 1;
+            max-width: 600px;
+            margin: 0 1.5rem;
+        }
+
+        .nav-right {
+            order: 3;
+            display: flex;
+            gap: 1rem;
+            margin-right: auto;
+        }
+        .auth-btn {
+            padding: 0.8rem 1.5rem;
+            border: 1px solid rgba(96, 165, 250, 0.3);
+            border-radius: 30px;
+            color: #60A5FA;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .auth-btn:hover {
+            background: rgba(96, 165, 250, 0.2);
+            transform: translateY(-1px);
+        }
+
+        @media (max-width: 768px) {
+            .code-example {
+                grid-template-columns: 1fr;
+            }
+            .navbar {
+                flex-wrap: wrap;
+                padding: 1rem;
+            }
+            
+            .nav-center {
+                order: 3;
+                width: 100%;
+                margin: 1rem 0 0 0;
+            }
+            
+            .nav-left,
+            .nav-right {
+                margin: 0;
+            }
+        }
+        .menu-item {
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: #CBD5E1;
+            font-size: 0.95rem;
+            direction: rtl; /* اتجاه النص إلى اليمين */
+            text-align: right;
+            white-space: nowrap;
+        }
+
+        .menu-item:hover {
+            background: rgba(96, 165, 250, 0.1);
+            color: #60A5FA;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-left">
+            <div class="dropdown">
+                <button class="auth-btn dropdown-trigger" onclick="toggleDropdown(event)">
+                    <i class="fas fa-ellipsis-v"></i> All Languages
+                </button>
+                <div class="dropdown-menu">
+                    <div class="menu-item" onclick="window.location.href='pageHTML1.html'">HTML</div>
+                    <div class="menu-item" onclick="window.location.href='pageCss1.html'">CSS</div>
+                    <div class="menu-item" onclick="window.location.href='pageJS1.html'">JavaScript</div>
+                    <div class="menu-item" onclick="window.location.href='pageJava1.html'">Java</div>
+                    <div class="menu-item" onclick="window.location.href='pageReact1.html'">React</div>
+                    <div class="menu-item" onclick="window.location.href='pageGo1.html'">Go</div>
+                    <div class="menu-item" onclick="window.location.href='pageC1.html'">C</div>
+                    <div class="menu-item" onclick="window.location.href='pageCsharp1.html'">C#</div>
+                    <div class="menu-item" onclick="window.location.href='pageC++1.html'">C++</div>
+                    <div class="menu-item" onclick="window.location.href='pageSql1.html'">SQL</div>
+                    <div class="menu-item" onclick="window.location.href='pagePhp1.html'">PHP</div>
+                    <div class="menu-item" onclick="window.location.href='pagePython1.html'">Python</div>
+                    <div class="menu-item" onclick="window.location.href='pageBootstrap1.html'">Bootstrap</div>
+                    <div class="menu-item" onclick="window.location.href='pageMySql1.html'">MySQL</div>
+                    <div class="menu-item" onclick="window.location.href='pageTypeScript1.html'">TypeScript</div>
+                </div>
+            </div> </div>
+            <div class="nav-right">
+                <div class="dropdown">
+                    <button class="auth-btn dropdown-trigger" onclick="toggleDropdown(event)">
+                        <i class="fas fa-ellipsis-v"></i> Go To
+                    </button>
+                    <div class="dropdown-menu">
+                        <div class="menu-item" onclick="window.location.href='CompetencesPage.html'">Main Menu</div>
+                        <div class="menu-item" onclick="window.location.href='full-StackRodeMap.html'">Full-Stack RodeMap</div>
+                        <div class="menu-item" onclick="window.location.href='project code.html'">All Languades</div>
+                        <div class="menu-item" onclick="window.location.href='OOPPage.html'">OOP Languages</div>
+                        <div class="menu-item" onclick="window.location.href='DataBasePage.html'">DataBase Languages</div>
+                    </div></div></div>
+            
+                <div class="nav-right">
+                    <div class="dropdown">
+                        <button class="auth-btn dropdown-trigger" onclick="toggleDropdown(event)">
+                            <i class="fas fa-ellipsis-v"></i> RodeMap
+                        </button>
+                        <div class="dropdown-menu">
+                            <div class="menu-item" onclick="window.location.href='pageHTMLRodeMap.html'">HTML</div>
+                            <div class="menu-item" onclick="window.location.href='pageCssRodeMap.html'">CSS</div>
+                            <div class="menu-item" onclick="window.location.href='pageJSRodeMap.html'">JavaScript</div>
+                            <div class="menu-item" onclick="window.location.href='pageJavaRodMap.html'">Java</div>
+                            <div class="menu-item" onclick="window.location.href='pageReactRodeMap.html'">React</div>
+                            <div class="menu-item" onclick="window.location.href='pageGoRodeMap.html'">Go</div>
+                            <div class="menu-item" onclick="window.location.href='pageCRodeMap.html'">C</div>
+                            <div class="menu-item" onclick="window.location.href='pageCsharpRodeMap.html'">C#</div>
+                            <div class="menu-item" onclick="window.location.href='pageC++RodeMap.html'">C++</div>
+                            <div class="menu-item" onclick="window.location.href='pageSqlRodeMap.html'">SQL</div>
+                            <div class="menu-item" onclick="window.location.href='pagePhpRodeMap.html'">PHP</div>
+                            <div class="menu-item" onclick="window.location.href='pagePythonRodeMap.html'">Python</div>
+                            <div class="menu-item" onclick="window.location.href='pageBootstrapRodeMap.html'">Bootstrap</div>
+                            <div class="menu-item" onclick="window.location.href='pageMySqlRodeMap.html'">MySQL</div>
+                            <div class="menu-item" onclick="window.location.href='pageTypeScriptRodeMap.html'">TypeScript</div>
+                        </div>
+                    </div> </div></nav>
+    <div class="container">
+        <header>
+            <h1>الدورة الشاملة لتعليم React</h1>
+            <p>تعلم تطوير واجهات المستخدم التفاعلية مع أمثلة عملية</p>
+        </header>
+
+        <!-- المكونات الأساسية -->
+        <section class="lesson-section">
+            <h2>إنشاء مكون</h2>
+            <div class="section-content">
+                <pre><code>import React from 'react';
+
+function Greeting() {
+    return &lt;h1&gt;مرحبا بالعالم!&lt;/h1&gt;;
+}
+
+export default Greeting;</code></pre>
+                <div class="code-example">
+                    <div class="code-editor">
+                        <div class="buttons">
+                            <button class="copy-btn">نسخ الكود</button>
+                            <button class="run-btn">تشغيل</button>
+                        </div>
+                        <textarea>function Counter() {
+    const [count, setCount] = React.useState(0);
+    
+    return (
+        &lt;div&gt;
+            &lt;p&gt;العدد: {count}&lt;/p&gt;
+            &lt;button onClick={() => setCount(count + 1)}&gt;
+                زيادة
+            &lt;/button&gt;
+        &lt;/div&gt;
+    );
+}</textarea>
+                    </div>
+                    <div class="output-preview">
+                        <iframe></iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- إدارة الحالة -->
+        <section class="lesson-section">
+            <h2>إدارة الحالة</h2>
+            <div class="section-content">
+                <pre><code>const [user, setUser] = React.useState({
+    name: 'أحمد',
+    age: 25
+});</code></pre>
+                <div class="code-example">
+                    <div class="code-editor">
+                        <div class="buttons">
+                            <button class="copy-btn">نسخ الكود</button>
+                            <button class="run-btn">تشغيل</button>
+                        </div>
+                        <textarea>function Form() {
+    const [inputValue, setInputValue] = React.useState('');
+    
+    const handleChange = (e) => {
+        setInputValue(e.target.value);
+    }
+
+    return (
+        &lt;div&gt;
+            &lt;input 
+                type="text" 
+                value={inputValue} 
+                onChange={handleChange}
+                placeholder="اكتب هنا..."
+            /&gt;
+            &lt;p&gt;النص المدخل: {inputValue}&lt;/p&gt;
+        &lt;/div&gt;
+    );
+}</textarea>
+                    </div>
+                    <div class="output-preview">
+                        <iframe></iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- القوائم -->
+        <section class="lesson-section">
+            <h2>عرض القوائم</h2>
+            <div class="section-content">
+                <pre><code>const items = ['تفاح', 'موز', 'برتقال'];
+
+function List() {
+    return (
+        &lt;ul&gt;
+            {items.map((item, index) => (
+                &lt;li key={index}&gt;{item}&lt;/li&gt;
+            ))}
+        &lt;/ul&gt;
+    );
+}</code></pre>
+                <div class="code-example">
+                    <div class="code-editor">
+                        <div class="buttons">
+                            <button class="copy-btn">نسخ الكود</button>
+                            <button class="run-btn">تشغيل</button>
+                        </div>
+                        <textarea>const products = [
+    { id: 1, name: 'لابتوب', price: 2000 },
+    { id: 2, name: 'هاتف', price: 800 },
+];
+
+function ProductList() {
+    return (
+        &lt;div&gt;
+            {products.map(product => (
+                &lt;div key={product.id}&gt;
+                    &lt;h3&gt;{product.name}&lt;/h3&gt;
+                    &lt;p&gt;السعر: {product.price} ريال&lt;/p&gt;
+                &lt;/div&gt;
+            ))}
+        &lt;/div&gt;
+    );
+}</textarea>
+                    </div>
+                    <div class="output-preview">
+                        <iframe></iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- الرواتر -->
+        <section class="lesson-section">
+            <h2>التنقل بين الصفحات</h2>
+            <div class="section-content">
+                <pre><code>import { BrowserRouter as Router, Route, Link } from 'react-router-dom';
+
+function App() {
+    return (
+        &lt;Router&gt;
+            &lt;nav&gt;
+                &lt;Link to="/"&gt;الرئيسية&lt;/Link&gt;
+                &lt;Link to="/about"&gt;من نحن&lt;/Link&gt;
+            &lt;/nav&gt;
+            
+            &lt;Route path="/" exact component={Home} /&gt;
+            &lt;Route path="/about" component={About} /&gt;
+        &lt;/Router&gt;
+    );
+}</code></pre>
+                <div class="code-example">
+                    <div class="code-editor">
+                        <div class="buttons">
+                            <button class="copy-btn">نسخ الكود</button>
+                            <button class="run-btn">تشغيل</button>
+                        </div>
+                        <textarea>import { Switch, Route } from 'react-router-dom';
+
+function Dashboard() {
+    return (
+        &lt;Switch&gt;
+            &lt;Route path="/profile" component={Profile} /&gt;
+            &lt;Route path="/settings" component={Settings} /&gt;
+            &lt;Route path="/" component={Home} /&gt;
+        &lt;/Switch&gt;
+    );
+}</textarea>
+                    </div>
+                    <div class="output-preview">
+                        <iframe></iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- دورة الحياة -->
+        <section class="lesson-section">
+            <h2>دورة الحياة</h2>
+            <div class="section-content">
+                <pre><code>class Timer extends React.Component {
+    componentDidMount() {
+        this.interval = setInterval(() => {
+            // تنفيذ الأوامر
+        }, 1000);
+    }
+
+    componentWillUnmount() {
+        clearInterval(this.interval);
+    }
+}</code></pre>
+                <div class="code-example">
+                    <div class="code-editor">
+                        <div class="buttons">
+                            <button class="copy-btn">نسخ الكود</button>
+                            <button class="run-btn">تشغيل</button>
+                        </div>
+                        <textarea>class Clock extends React.Component {
+    constructor(props) {
+        super(props);
+        this.state = { date: new Date() };
+    }
+
+    componentDidMount() {
+        this.timerID = setInterval(
+            () => this.tick(),
+            1000
+        );
+    }
+
+    componentWillUnmount() {
+        clearInterval(this.timerID);
+    }
+
+    tick() {
+        this.setState({ date: new Date() });
+    }
+
+    render() {
+        return (
+            &lt;div&gt;
+                &lt;h2&gt;الوقت الحالي: {this.state.date.toLocaleTimeString()}&lt;/h2&gt;
+            &lt;/div&gt;
+        );
+    }
+}</textarea>
+                    </div>
+                    <div class="output-preview">
+                        <iframe></iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- النماذج -->
+        <section class="lesson-section">
+            <h2>إدارة النماذج</h2>
+            <div class="section-content">
+                <pre><code>function Form() {
+    const [formData, setFormData] = React.useState({
+        name: '',
+        email: ''
+    });
+
+    const handleSubmit = (e) => {
+        e.preventDefault();
+        // معالجة البيانات
+    }
+}</code></pre>
+                <div class="code-example">
+                    <div class="code-editor">
+                        <div class="buttons">
+                            <button class="copy-btn">نسخ الكود</button>
+                            <button class="run-btn">تشغيل</button>
+                        </div>
+                        <textarea>function LoginForm() {
+    const [username, setUsername] = React.useState('');
+    const [password, setPassword] = React.useState('');
+
+    const handleSubmit = (e) => {
+        e.preventDefault();
+        alert(`تم التسجيل باسم: ${username}`);
+    }
+
+    return (
+        &lt;form onSubmit={handleSubmit}&gt;
+            &lt;input
+                type="text"
+                placeholder="اسم المستخدم"
+                value={username}
+                onChange={(e) => setUsername(e.target.value)}
+            /&gt;
+            &lt;input
+                type="password"
+                placeholder="كلمة المرور"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+            /&gt;
+            &lt;button type="submit"&gt;تسجيل الدخول&lt;/button&gt;
+        &lt;/form&gt;
+    );
+}</textarea>
+                    </div>
+                    <div class="output-preview">
+                        <iframe></iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+         function toggleDropdown(event) {
+            event.stopPropagation();
+            const dropdown = event.target.closest('.dropdown').querySelector('.dropdown-menu');
+            dropdown.classList.toggle('show');
+        }
+
+        document.addEventListener('click', (event) => {
+            const isTrigger = event.target.closest('.dropdown-trigger');
+            const isDropdown = event.target.closest('.dropdown-menu');
+            
+            if (!isTrigger && !isDropdown) {
+                document.querySelectorAll('.dropdown-menu').forEach(dropdown => {
+                    dropdown.classList.remove('show');
+                });
+            }
+        });
+        // إدارة الفقرات القابلة للطي
+        document.querySelectorAll('.lesson-section h2').forEach(h2 => {
+            h2.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const section = h2.closest('.lesson-section');
+                section.classList.toggle('expanded');
+            });
+        });
+
+        // إغلاق الفقرات عند النقر خارجها
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.lesson-section')) {
+                document.querySelectorAll('.lesson-section').forEach(section => {
+                    section.classList.remove('expanded');
+                });
+            }
+        });
+
+        // دالة نسخ الكود
+        document.querySelectorAll('.copy-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const code = btn.parentElement.nextElementSibling.value;
+                navigator.clipboard.writeText(code);
+                btn.textContent = 'تم النسخ!';
+                setTimeout(() => btn.textContent = 'نسخ الكود', 2000);
+            });
+        });
+
+        // دالة تشغيل الكود
+        document.querySelectorAll('.run-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const code = this.parentElement.nextElementSibling.value;
+                const iframe = this.closest('.code-example').querySelector('iframe');
+                
+                const reactScripts = `
+                    <script src="https://unpkg.com/react@17/umd/react.development.js"><\/script>
+                    <script src="https://unpkg.com/react-dom@17/umd/react-dom.development.js"><\/script>
+                    <script src="https://unpkg.com/babel-standalone@6/babel.min.js"><\/script>
+                `;
+
+                const iframeContent = `
+                    <html>
+                        <head>
+                            <style>
+                                body { padding: 20px; background: #1a1a1a; color: #FFF8DC; }
+                                button { padding: 8px 16px; margin: 5px; }
+                                input { padding: 8px; margin: 5px; width: 200px; }
+                            </style>
+                        </head>
+                        <body>
+                            <div id="root"></div>
+                            ${reactScripts}
+                            <script type="text/babel">
+                                ${code}
+                                ReactDOM.render(<${code.match(/function (\w+)/)[1]} />, document.getElementById('root'));
+                            <\/script>
+                        </body>
+                    </html>
+                `;
+
+                iframe.srcdoc = iframeContent;
+            });
+        });
+    </script>
+</body>
+</html>

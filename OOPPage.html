@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة التعليم البرمجي الجامعي</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* التنسيقات العامة - نسخة محسنة */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+            min-height: 100vh;
+            color: #F8FAFC;
+            line-height: 1.6;
+        }
+
+        /* شريط التنقل - تصميم حديث */
+        .navbar {
+            background: rgba(30, 41, 59, 0.8);
+            backdrop-filter: blur(20px);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            gap: 1.5rem;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+        }
+
+        /* توزيع العناصر */
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .nav-center {
+            flex: 1;
+            max-width: 600px;
+        }
+
+        .nav-right {
+            display: flex;
+            gap: 1rem;
+        }
+
+        /* مربع البحث - تصميم متطور */
+        .search-container {
+            position: relative;
+            width: 100%;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 0.8rem 3rem;
+            border: 1px solid rgba(71, 85, 105, 0.3);
+            border-radius: 30px;
+            background: rgba(15, 23, 42, 0.4);
+            color: #F8FAFC;
+            font-size: 1rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .search-box:focus {
+            outline: none;
+            border-color: #60A5FA;
+            box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.2);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #94A3B8;
+        }
+
+        /* أزرار التسجيل - تصميم أنيق */
+        .auth-btn {
+            padding: 0.8rem 1.5rem;
+            border: 1px solid rgba(96, 165, 250, 0.3);
+            border-radius: 30px;
+            background: rgba(96, 165, 250, 0.1);
+            color: #60A5FA;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .auth-btn:hover {
+            background: rgba(96, 165, 250, 0.2);
+            transform: translateY(-1px);
+        }
+
+        /* القائمة المنسدلة - تصميم عصري */
+        .dropdown {
+            position: relative;
+        }
+
+        .menu-btn {
+            background: none;
+            border: none;
+            color: #94A3B8;
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .menu-btn:hover {
+            color: #60A5FA;
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            right: 0;
+            top: 120%;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 12px;
+            padding: 0.75rem;
+            min-width: 250px;
+            display: none;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            border: 1px solid rgba(71, 85, 105, 0.2);
+        }
+
+        .dropdown-menu.show {
+            display: block;
+            animation: slideIn 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .menu-item {
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: #CBD5E1;
+            font-size: 0.95rem;
+        }
+
+        .menu-item:hover {
+            background: rgba(96, 165, 250, 0.1);
+            color: #60A5FA;
+        }
+
+        /* بطاقات اللغات - تصميم احترافي */
+        .main-content {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: calc(100vh - 120px);
+    }
+    .languages-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 300px);
+        gap: 2rem;
+        justify-content: center;
+        padding: 2rem;
+    }
+
+
+        .language-card {
+            background: rgba(30, 41, 59, 0.6);
+            padding: 2rem 1.5rem;
+            border-radius: 16px;
+            text-align: center;
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(71, 85, 105, 0.3);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+
+        .language-card:hover {
+            transform: translateY(-5px);
+            background: rgba(51, 65, 85, 0.7);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .language-card h3 {
+            color: #60A5FA;
+            margin-bottom: 0.75rem;
+            font-size: 1.4rem;
+        }
+
+        .language-card p {
+            color: #94A3B8;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        /* التجاوب مع الشاشات الصغيرة */
+        @media (max-width: 992px) {
+        .languages-grid {
+            grid-template-columns: 1fr;
+            max-width: 500px;
+        }
+    
+            
+            .nav-center {
+                order: 3;
+                width: 100%;
+            }
+            
+            .auth-btn {
+                padding: 0.6rem 1rem;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+  <!-- شريط التنقل -->
+  <nav class="navbar">
+    <div class="nav-left">
+        <button class="auth-btn" onclick="window.location.href = 'CompetencesPage.html'" > عودة للصفحة الرئيسية </button>
+    </div>
+   
+</nav>
+
+<!-- المحتوى الرئيسي -->
+<main class="main-content">
+    <div class="languages-grid">
+        <!--   JAVA -->
+        <div class="language-card" onclick="window.location.href='pageJava1.html'">
+            <h3> لغة برمجة كائنية التوجه لتصميم التطبيقات والبرامج</h3>
+            <h4>JAVA</h4>
+        </div>
+
+        <!--   C++ -->
+        <div class="language-card" onclick="window.location.href='pageC++1.html'">
+            <h3> لغة برمجة الانظمة</h3>
+            <h4>C++</h4>
+        </div>
+
+        <!--  C# -->
+        <div class="language-card" onclick="window.location.href='pageCsharp1.html'">
+            <h3>  لغة برمجة من مايكروسوفت</h3>
+            <h4>C#</h4>
+        </div>
+                <!--  C -->
+                <div class="language-card" onclick="window.location.href='pageC1.html'">
+                    <h3>  لغة برمجة  نظامية</h3>
+                    <h4>C</h4>
+                </div>
+    </div>
+</main>
+
+<script>
+    // تفعيل القائمة المنسدلة
+    document.querySelector('.menu-btn').addEventListener('click', function(e) {
+        e.stopPropagation();
+        document.querySelector('.dropdown-menu').classList.toggle('show');
+    });
+
+    // إغلاق القوائم عند النقر خارجها
+    window.addEventListener('click', function() {
+        document.querySelector('.dropdown-menu').classList.remove('show');
+    });
+
+    // تفعيل شريط البحث المعدل
+    document.querySelector('.search-box').addEventListener('input', function(e) {
+        const searchTerm = e.target.value.trim().toLowerCase();
+        document.querySelectorAll('.language-card').forEach(card => {
+            const title = card.querySelector('h3').textContent.toLowerCase();
+            const content = card.querySelector('p').textContent.toLowerCase();
+            
+            if (title.includes(searchTerm) || content.includes(searchTerm)) {
+                card.style.display = '';
+            } else {
+                card.style.display = 'none';
+            }
+        });
+    });
+</script>
+</body>
+</html>

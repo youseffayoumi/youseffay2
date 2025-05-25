@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C++ RoadMap - منصة التعليم البرمجي</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        body {
+            background: #0F172A;
+            color: #F8FAFC;
+            line-height: 1.8;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .header {
+            text-align: center;
+            padding: 4rem 0;
+            background: linear-gradient(135deg, #1E40AF 0%, #1E3A8A 100%);
+            border-radius: 0 0 30px 30px;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .header .container {
+            position: relative;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #60A5FA;
+        }
+
+        /* تنسيقات زر اللغة الجديدة */
+        .lang-btn {
+            position: absolute;
+            top: 1.5rem;
+            left: 1.5rem;
+            background: #4F46E5;
+            color: #FFFFFF;
+            border: none;
+            padding: 1rem 2.5rem;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+            font-weight: bold;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .lang-btn:hover {
+            background: #4338CA;
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .lang-btn::before {
+            content: "\f0ac";
+            font-family: "Font Awesome 5 Free";
+            font-weight: 900;
+            font-size: 1.2rem;
+        }
+
+        .roadmap-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .roadmap-card {
+            background: rgba(30, 41, 59, 0.8);
+            border-radius: 15px;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(71, 85, 105, 0.3);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .roadmap-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid #60A5FA;
+            padding-bottom: 1rem;
+        }
+
+        .card-icon {
+            width: 50px;
+            height: 50px;
+            background: #1E40AF;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 1rem;
+        }
+
+        .card-icon i {
+            font-size: 1.5rem;
+            color: #60A5FA;
+        }
+
+        .card-title {
+            font-size: 1.3rem;
+            color: #60A5FA;
+        }
+
+        .card-content ul {
+            list-style: none;
+            padding-right: 1rem;
+        }
+
+        .card-content li {
+            margin-bottom: 0.8rem;
+            position: relative;
+            padding-right: 1.5rem;
+        }
+
+        .card-content li::before {
+            content: "•";
+            color: #60A5FA;
+            position: absolute;
+            right: 0;
+            font-size: 1.2rem;
+        }
+
+        .progress-bar {
+            height: 4px;
+            background: rgba(96, 165, 250, 0.2);
+            border-radius: 2px;
+            margin: 1.5rem 0;
+        }
+
+        .progress {
+            height: 100%;
+            background: #60A5FA;
+            border-radius: 2px;
+            transition: width 0.5s ease;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            .header {
+                padding: 2rem 0;
+            }
+            
+            .roadmap-grid {
+                grid-template-columns: 1fr;
+            }
+
+            /* تعديلات زر اللغة للجوال */
+            .lang-btn {
+                position: static;
+                margin: 0 auto 1.5rem;
+                width: fit-content;
+                padding: 0.8rem 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="container">
+            <button class="lang-btn" onclick="window.location.href='pageC++1.html'">الانتقال الى اللغة</button>
+            <h1>خارطة طريق C++</h1>
+            <p>تعلّم لغة البرمجة النظامية القوية من الأساسيات إلى الاحتراف</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="roadmap-grid">
+            <!-- الأساسيات -->
+            <div class="roadmap-card">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <h2 class="card-title">الأساسيات</h2>
+                </div>
+                <div class="card-content">
+                    <ul>
+                        <li>البناء الأساسي للبرنامج</li>
+                        <li>أنواع البيانات والمتغيرات</li>
+                        <li>عوامل التحكم والتكرار</li>
+                        <li>الدوال والمدخلات/المخرجات</li>
+                        <li>المؤشرات الأساسية</li>
+                    </ul>
+                    <div class="progress-bar">
+                        <div class="progress" style="width: 95%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- البرمجة الكائنية -->
+            <div class="roadmap-card">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="fas fa-cube"></i>
+                    </div>
+                    <h2 class="card-title">البرمجة الكائنية</h2>
+                </div>
+                <div class="card-content">
+                    <ul>
+                        <li>الفئات والكائنات</li>
+                        <li>التوريث والواجهات</li>
+                        <li>تعدد الأشكال</li>
+                        <li>التغليف والتجريد</li>
+                        <li>الدوال الافتراضية</li>
+                    </ul>
+                    <div class="progress-bar">
+                        <div class="progress" style="width: 85%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- إدارة الذاكرة -->
+            <div class="roadmap-card">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="fas fa-memory"></i>
+                    </div>
+                    <h2 class="card-title">إدارة الذاكرة</h2>
+                </div>
+                <div class="card-content">
+                    <ul>
+                        <li>المؤشرات والمراجع</li>
+                        <li>التخصيص الديناميكي</li>
+                        <li>الذاكرة الذكية (Smart Pointers)</li>
+                        <li>إدارة الموارد (RAII)</li>
+                        <li>تجنب تسرب الذاكرة</li>
+                    </ul>
+                    <div class="progress-bar">
+                        <div class="progress" style="width: 80%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- المكتبة القياسية -->
+            <div class="roadmap-card">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <h2 class="card-title">المكتبة القياسية</h2>
+                </div>
+                <div class="card-content">
+                    <ul>
+                        <li>الحاويات (STL Containers)</li>
+                        <li>الخوارزميات (STL Algorithms)</li>
+                        <li>السلاسل النصية</li>
+                        <li>التدفقات (Streams)</li>
+                        <li>القاليب (Templates)</li>
+                    </ul>
+                    <div class="progress-bar">
+                        <div class="progress" style="width: 75%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ميزات متقدمة -->
+            <div class="roadmap-card">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h2 class="card-title">ميزات متقدمة</h2>
+                </div>
+                <div class="card-content">
+                    <ul>
+                        <li>القاليب المتقدمة</li>
+                        <li>الاستثناءات ومعالجة الأخطاء</li>
+                        <li>البرمجة المتعددة الخيوط</li>
+                        <li>تحميل المشغلات</li>
+                        <li>الوحدات (Modules)</li>
+                    </ul>
+                    <div class="progress-bar">
+                        <div class="progress" style="width: 70%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- أفضل الممارسات -->
+            <div class="roadmap-card">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="fas fa-check-double"></i>
+                    </div>
+                    <h2 class="card-title">أفضل الممارسات</h2>
+                </div>
+                <div class="card-content">
+                    <ul>
+                        <li>أنماط التصميم</li>
+                        <li>تحسين الأداء</li>
+                        <li>إرشادات الأمان</li>
+                        <li>التوثيق (Doxygen)</li>
+                        <li>اختبار الوحدات</li>
+                    </ul>
+                    <div class="progress-bar">
+                        <div class="progress" style="width: 65%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- التطبيقات العملية -->
+            <div class="roadmap-card">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h2 class="card-title">التطبيقات العملية</h2>
+                </div>
+                <div class="card-content">
+                    <ul>
+                        <li>برمجة الأنظمة</li>
+                        <li>تطوير الألعاب</li>
+                        <li>برمجة قواعد البيانات</li>
+                        <li>الواجهات الرسومية (Qt)</li>
+                        <li>البرمجة الشبكية</li>
+                    </ul>
+                    <div class="progress-bar">
+                        <div class="progress" style="width: 60%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- C++ الحديثة -->
+            <div class="roadmap-card">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="fas fa-code-branch"></i>
+                    </div>
+                    <h2 class="card-title">C++ الحديثة</h2>
+                </div>
+                <div class="card-content">
+                    <ul>
+                        <li>C++11/14 الميزات</li>
+                        <li>C++17 التحديثات</li>
+                        <li>C++20 الميزات الجديدة</li>
+                        <li>المفاهيم (Concepts)</li>
+                        <li>الوحدات النمطية</li>
+                    </ul>
+                    <div class="progress-bar">
+                        <div class="progress" style="width: 55%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

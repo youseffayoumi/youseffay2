@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript RoadMap - منصة التعليم البرمجي</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        body {
+            background: #0F172A;
+            color: #F8FAFC;
+            line-height: 1.8;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .header {
+            text-align: center;
+            padding: 4rem 0;
+            background: linear-gradient(135deg, #1E40AF 0%, #1E3A8A 100%);
+            border-radius: 0 0 30px 30px;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .header .container {
+            position: relative;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #60A5FA;
+        }
+
+        /* تنسيقات زر اللغة الجديدة */
+        .lang-btn {
+            position: absolute;
+            top: 1.5rem;
+            left: 1.5rem;
+            background: #4F46E5;
+            color: #FFFFFF;
+            border: none;
+            padding: 1rem 2.5rem;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+            font-weight: bold;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .lang-btn:hover {
+            background: #4338CA;
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .lang-btn::before {
+            content: "\f0ac";
+            font-family: "Font Awesome 5 Free";
+            font-weight: 900;
+            font-size: 1.2rem;
+        }
+
+        .roadmap-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .roadmap-card {
+            background: rgba(30, 41, 59, 0.8);
+            border-radius: 15px;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(71, 85, 105, 0.3);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .roadmap-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid #60A5FA;
+            padding-bottom: 1rem;
+        }
+
+        .card-icon {
+            width: 50px;
+            height: 50px;
+            background: #1E40AF;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 1rem;
+        }
+
+        .card-icon i {
+            font-size: 1.5rem;
+            color: #60A5FA;
+        }
+
+        .card-title {
+            font-size: 1.3rem;
+            color: #60A5FA;
+        }
+
+        .card-content ul {
+            list-style: none;
+            padding-right: 1rem;
+        }
+
+        .card-content li {
+            margin-bottom: 0.8rem;
+            position: relative;
+            padding-right: 1.5rem;
+        }
+
+        .card-content li::before {
+            content: "•";
+            color: #60A5FA;
+            position: absolute;
+            right: 0;
+            font-size: 1.2rem;
+        }
+
+        .progress-bar {
+            height: 4px;
+            background: rgba(96, 165, 250, 0.2);
+            border-radius: 2px;
+            margin: 1.5rem 0;
+        }
+
+        .progress {
+            height: 100%;
+            background: #60A5FA;
+            border-radius: 2px;
+            transition: width 0.5s ease;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            .header {
+                padding: 2rem 0;
+            }
+            
+            .roadmap-grid {
+                grid-template-columns: 1fr;
+            }
+
+            /* تعديلات زر اللغة للجوال */
+            .lang-btn {
+                position: static;
+                margin: 0 auto 1.5rem;
+                width: fit-content;
+                padding: 0.8rem 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="container">
+            <button class="lang-btn" onclick="window.location.href='pageJS1.html'">الانتقال الى اللغة</button>
+            <h1>خارطة طريق JavaScript</h1>
+            <p>تعلّم برمجة الويب التفاعلية من الصفر للإحتراف</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="roadmap-grid">
+            <!-- الأساسيات -->
+            <div class="roadmap-card">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h2 class="card-title">الأساسيات</h2>
+                </div>
+                <div class="card-content">
+                    <ul>
+                        <li>أنواع البيانات والمتغيرات</li>
+                        <li>العوامل Operators</li>
+                        <li>الشروط والتفرعات</li>
+                        <li>الحلقات التكرارية</li>
+                        <li>الدوال Functions</li>
+                    </ul>
+                    <div class="progress-bar">
+                        <div class="progress" style="width: 95%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- معالجة DOM -->
+            <div class="roadmap-card">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="fas fa-project-diagram"></i>
+                    </div>
+                    <h2 class="card-title">معالجة DOM</h2>
+                </div>
+                <div class="card-content">
+                    <ul>
+                        <li>اختيار العناصر</li>
+                        <li>التعديل على المحتوى</li>
+                        <li>إضافة/إزالة العناصر</li>
+                        <li>إدارة الأحداث</li>
+                        <li>التفاعل مع النماذج</li>
+                    </ul>
+                    <div class="progress-bar">
+                        <div class="progress" style="width: 85%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ES6+ -->
+            <div class="roadmap-card">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="fab fa-js-square"></i>
+                    </div>
+                    <h2 class="card-title">ES6+ الميزات الحديثة</h2>
+                </div>
+                <div class="card-content">
+                    <ul>
+                        <li>Arrow Functions</li>
+                        <li>Let و Const</li>
+                        <li>Template Literals</li>
+                        <li>Destructuring</li>
+                        <li>Async/Await</li>
+                    </ul>
+                    <div class="progress-bar">
+                        <div class="progress" style="width: 80%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- البرمجة غير المتزامنة -->
+            <div class="roadmap-card">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="fas fa-sync-alt"></i>
+                    </div>
+                    <h2 class="card-title">البرمجة غير المتزامنة</h2>
+                </div>
+                <div class="card-content">
+                    <ul>
+                        <li>Callback Functions</li>
+                        <li>Promises</li>
+                        <li>Async/Await</li>
+                        <li>Fetch API</li>
+                        <li>Axios</li>
+                    </ul>
+                    <div class="progress-bar">
+                        <div class="progress" style="width: 75%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- مفاهيم متقدمة -->
+            <div class="roadmap-card">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h2 class="card-title">المفاهيم المتقدمة</h2>
+                </div>
+                <div class="card-content">
+                    <ul>
+                        <li>Closures</li>
+                        <li>Prototypes</li>
+                        <li>Hoisting</li>
+                        <li>Currying</li>
+                        <li>Design Patterns</li>
+                    </ul>
+                    <div class="progress-bar">
+                        <div class="progress" style="width: 65%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- إطارات العمل -->
+            <div class="roadmap-card">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="fas fa-cube"></i>
+                    </div>
+                    <h2 class="card-title">إطارات العمل</h2>
+                </div>
+                <div class="card-content">
+                    <ul>
+                        <li>React.js</li>
+                        <li>Vue.js</li>
+                        <li>Angular</li>
+                        <li>Svelte</li>
+                        <li>Node.js</li>
+                    </ul>
+                    <div class="progress-bar">
+                        <div class="progress" style="width: 60%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- الاختبار -->
+            <div class="roadmap-card">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="fas fa-vial"></i>
+                    </div>
+                    <h2 class="card-title">الاختبار</h2>
+                </div>
+                <div class="card-content">
+                    <ul>
+                        <li>Unit Testing</li>
+                        <li>Jest</li>
+                        <li>Mocha</li>
+                        <li>Integration Testing</li>
+                        <li>E2E Testing</li>
+                    </ul>
+                    <div class="progress-bar">
+                        <div class="progress" style="width: 55%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- أفضل الممارسات -->
+            <div class="roadmap-card">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="fas fa-check-double"></i>
+                    </div>
+                    <h2 class="card-title">أفضل الممارسات</h2>
+                </div>
+                <div class="card-content">
+                    <ul>
+                        <li>Clean Code</li>
+                        <li>SOLID Principles</li>
+                        <li>Code Review</li>
+                        <li>التوثيق</li>
+                        <li>الأمان</li>
+                    </ul>
+                    <div class="progress-bar">
+                        <div class="progress" style="width: 50%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

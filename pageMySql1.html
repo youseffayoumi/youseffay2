@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دورة MySQL المتكاملة</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #FFFFFF;
+            --secondary-color: #90EE90;
+            --dark-text: #2F4F4F;
+            --light-bg: #F8F8F8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--dark-text);
+            line-height: 1.8;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        header {
+            text-align: center;
+            padding: 2rem 0;
+            border-bottom: 2px solid rgba(47,79,79,0.1);
+        }
+
+        .lesson-section {
+            background: rgba(248,248,248,0.9);
+            padding: 1rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+            border: 2px solid var(--secondary-color);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .lesson-section h2 {
+            cursor: pointer;
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .lesson-section h2::after {
+            content: "▼";
+            font-size: 0.8em;
+            transition: transform 0.3s ease;
+        }
+
+        .lesson-section.expanded h2::after {
+            transform: rotate(180deg);
+        }
+
+        .section-content {
+            display: none;
+            padding-top: 1rem;
+        }
+
+        .lesson-section.expanded .section-content {
+            display: block;
+        }
+
+        .code-example {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .code-editor, .output-preview {
+            background: var(--light-bg);
+            padding: 1rem;
+            border-radius: 8px;
+            height: 300px;
+            overflow-y: auto;
+            border: 2px solid var(--secondary-color);
+        }
+
+        .code-editor textarea {
+            width: 100%;
+            height: 100%;
+            background: transparent;
+            border: none;
+            color: var(--dark-text);
+            resize: none;
+            font-family: monospace;
+            font-size: 14px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .copy-btn, .run-btn {
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .copy-btn {
+            background: var(--secondary-color);
+            color: var(--dark-text);
+        }
+
+        .run-btn {
+            background: #2E8B57;
+            color: white;
+        }
+
+        pre {
+            background: var(--light-bg);
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            overflow-x: auto;
+            border: 1px solid #ddd;
+        }
+
+        code {
+            color: #2E8B57;
+            font-family: monospace;
+        }
+
+        .output-preview {
+            background: white;
+            padding: 1rem;
+        }
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 12px;
+            padding: 0.75rem;
+            min-width: 250px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            border: 1px solid rgba(71, 85, 105, 0.2);
+            max-height: 60vh; /* تحديد ارتفاع أقصى */
+            overflow-y: auto; /* تفعيل التمرير الرأسي */
+            z-index: 1001;
+            direction: ltr; /* اتجاه التمرير من اليسار */
+            right: 0;
+            top: 120%;
+        }
+
+        .dropdown-menu.show {
+            display: block;
+            animation: slideIn 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* تخصيص شريط التمرير */
+        .dropdown-menu::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .dropdown-menu::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.3);
+            border-radius: 4px;
+        }
+
+        .dropdown-menu::-webkit-scrollbar-thumb {
+            background-color: #60A5FA;
+            border-radius: 4px;
+            border: 2px solid rgba(15, 23, 42, 0.3);
+        }
+
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .navbar {
+            backdrop-filter: blur(20px);
+            padding: 1rem 2rem;
+            display: flex;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            gap: 1.5rem;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+            pointer-events: none; 
+        }
+
+        .navbar > * {
+            pointer-events: auto;
+        }
+
+        .nav-left {
+            order: 1;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-left: auto;
+        }
+
+        .nav-center {
+            order: 2;
+            flex: 1;
+            max-width: 600px;
+            margin: 0 1.5rem;
+        }
+
+        .nav-right {
+            order: 3;
+            display: flex;
+            gap: 1rem;
+            margin-right: auto;
+        }
+        .auth-btn {
+            padding: 0.8rem 1.5rem;
+            border: 1px solid rgba(96, 165, 250, 0.3);
+            border-radius: 30px;
+            color: #60A5FA;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .auth-btn:hover {
+            background: rgba(96, 165, 250, 0.2);
+            transform: translateY(-1px);
+        }
+
+        @media (max-width: 768px) {
+            .code-example {
+                grid-template-columns: 1fr;
+            }
+            .navbar {
+                flex-wrap: wrap;
+                padding: 1rem;
+            }
+            
+            .nav-center {
+                order: 3;
+                width: 100%;
+                margin: 1rem 0 0 0;
+            }
+            
+            .nav-left,
+            .nav-right {
+                margin: 0;
+            }
+        }
+        .menu-item {
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: #CBD5E1;
+            font-size: 0.95rem;
+            direction: rtl; /* اتجاه النص إلى اليمين */
+            text-align: right;
+            white-space: nowrap;
+        }
+
+        .menu-item:hover {
+            background: rgba(96, 165, 250, 0.1);
+            color: #60A5FA;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-left">
+            <div class="dropdown">
+                <button class="auth-btn dropdown-trigger" onclick="toggleDropdown(event)">
+                    <i class="fas fa-ellipsis-v"></i> All Languages
+                </button>
+                <div class="dropdown-menu">
+                    <div class="menu-item" onclick="window.location.href='pageHTML1.html'">HTML</div>
+                    <div class="menu-item" onclick="window.location.href='pageCss1.html'">CSS</div>
+                    <div class="menu-item" onclick="window.location.href='pageJS1.html'">JavaScript</div>
+                    <div class="menu-item" onclick="window.location.href='pageJava1.html'">Java</div>
+                    <div class="menu-item" onclick="window.location.href='pageReact1.html'">React</div>
+                    <div class="menu-item" onclick="window.location.href='pageGo1.html'">Go</div>
+                    <div class="menu-item" onclick="window.location.href='pageC1.html'">C</div>
+                    <div class="menu-item" onclick="window.location.href='pageCsharp1.html'">C#</div>
+                    <div class="menu-item" onclick="window.location.href='pageC++1.html'">C++</div>
+                    <div class="menu-item" onclick="window.location.href='pageSql1.html'">SQL</div>
+                    <div class="menu-item" onclick="window.location.href='pagePhp1.html'">PHP</div>
+                    <div class="menu-item" onclick="window.location.href='pagePython1.html'">Python</div>
+                    <div class="menu-item" onclick="window.location.href='pageBootstrap1.html'">Bootstrap</div>
+                    <div class="menu-item" onclick="window.location.href='pageMySql1.html'">MySQL</div>
+                    <div class="menu-item" onclick="window.location.href='pageTypeScript1.html'">TypeScript</div>
+                </div>
+            </div> </div>
+            <div class="nav-right">
+                <div class="dropdown">
+                    <button class="auth-btn dropdown-trigger" onclick="toggleDropdown(event)">
+                        <i class="fas fa-ellipsis-v"></i> Go To
+                    </button>
+                    <div class="dropdown-menu">
+                        <div class="menu-item" onclick="window.location.href='CompetencesPage.html'">Main Menu</div>
+                        <div class="menu-item" onclick="window.location.href='full-StackRodeMap.html'">Full-Stack RodeMap</div>
+                        <div class="menu-item" onclick="window.location.href='project code.html'">All Languades</div>
+                        <div class="menu-item" onclick="window.location.href='OOPPage.html'">OOP Languages</div>
+                        <div class="menu-item" onclick="window.location.href='DataBasePage.html'">DataBase Languages</div>
+                    </div></div></div>
+            
+                <div class="nav-right">
+                    <div class="dropdown">
+                        <button class="auth-btn dropdown-trigger" onclick="toggleDropdown(event)">
+                            <i class="fas fa-ellipsis-v"></i> RodeMap
+                        </button>
+                        <div class="dropdown-menu">
+                            <div class="menu-item" onclick="window.location.href='pageHTMLRodeMap.html'">HTML</div>
+                            <div class="menu-item" onclick="window.location.href='pageCssRodeMap.html'">CSS</div>
+                            <div class="menu-item" onclick="window.location.href='pageJSRodeMap.html'">JavaScript</div>
+                            <div class="menu-item" onclick="window.location.href='pageJavaRodMap.html'">Java</div>
+                            <div class="menu-item" onclick="window.location.href='pageReactRodeMap.html'">React</div>
+                            <div class="menu-item" onclick="window.location.href='pageGoRodeMap.html'">Go</div>
+                            <div class="menu-item" onclick="window.location.href='pageCRodeMap.html'">C</div>
+                            <div class="menu-item" onclick="window.location.href='pageCsharpRodeMap.html'">C#</div>
+                            <div class="menu-item" onclick="window.location.href='pageC++RodeMap.html'">C++</div>
+                            <div class="menu-item" onclick="window.location.href='pageSqlRodeMap.html'">SQL</div>
+                            <div class="menu-item" onclick="window.location.href='pagePhpRodeMap.html'">PHP</div>
+                            <div class="menu-item" onclick="window.location.href='pagePythonRodeMap.html'">Python</div>
+                            <div class="menu-item" onclick="window.location.href='pageBootstrapRodeMap.html'">Bootstrap</div>
+                            <div class="menu-item" onclick="window.location.href='pageMySqlRodeMap.html'">MySQL</div>
+                            <div class="menu-item" onclick="window.location.href='pageTypeScriptRodeMap.html'">TypeScript</div>
+                        </div>
+                    </div> </div></nav>
+    <div class="container">
+        <header>
+            <h1>الدورة الشاملة لتعليم MySQL</h1>
+            <p>تعلم إدارة قواعد البيانات من الصفر إلى الاحتراف</p>
+        </header>
+
+        <!-- إنشاء قاعدة بيانات -->
+        <section class="lesson-section">
+            <h2>إنشاء قاعدة بيانات</h2>
+            <div class="section-content">
+                <pre><code>CREATE DATABASE مدرسة;
+USE مدرسة;</code></pre>
+                <div class="code-example">
+                    <div class="code-editor">
+                        <div class="buttons">
+                            <button class="copy-btn">نسخ الكود</button>
+                            <button class="run-btn">تشغيل</button>
+                        </div>
+                        <textarea>CREATE DATABASE متجر_الكتروني;
+USE متجر_الكتروني;</textarea>
+                    </div>
+                    <div class="output-preview">
+                        <p>تم إنشاء قاعدة البيانات بنجاح</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- إنشاء الجداول -->
+        <section class="lesson-section">
+            <h2>إنشاء الجداول</h2>
+            <div class="section-content">
+                <pre><code>CREATE TABLE طلاب (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    اسم VARCHAR(50),
+    عمر INT,
+    صف VARCHAR(20)
+);</code></pre>
+                <div class="code-example">
+                    <div class="code-editor">
+                        <div class="buttons">
+                            <button class="copy-btn">نسخ الكود</button>
+                            <button class="run-btn">تشغيل</button>
+                        </div>
+                        <textarea>CREATE TABLE منتجات (
+    رقم_المنتج INT PRIMARY KEY,
+    اسم_المنتج VARCHAR(100),
+    السعر DECIMAL(10,2),
+    الكمية INT
+);</textarea>
+                    </div>
+                    <div class="output-preview">
+                        <p>تم إنشاء الجدول بنجاح</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- إدراج البيانات -->
+        <section class="lesson-section">
+            <h2>إدراج البيانات</h2>
+            <div class="section-content">
+                <pre><code>INSERT INTO طلاب (اسم, عمر, صف)
+VALUES ('أحمد', 15, 'الأول ثانوي');</code></pre>
+                <div class="code-example">
+                    <div class="code-editor">
+                        <div class="buttons">
+                            <button class="copy-btn">نسخ الكود</button>
+                            <button class="run-btn">تشغيل</button>
+                        </div>
+                        <textarea>INSERT INTO منتجات 
+VALUES 
+(1, 'لابتوب', 2500.99, 10),
+(2, 'هاتف', 1800.50, 25);</textarea>
+                    </div>
+                    <div class="output-preview">
+                        <p>تم إضافة 2 صفوف</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- استعلامات SELECT -->
+        <section class="lesson-section">
+            <h2>استرجاع البيانات</h2>
+            <div class="section-content">
+                <pre><code>SELECT * FROM طلاب;
+SELECT اسم, عمر FROM طلاب WHERE عمر > 14;</code></pre>
+                <div class="code-example">
+                    <div class="code-editor">
+                        <div class="buttons">
+                            <button class="copy-btn">نسخ الكود</button>
+                            <button class="run-btn">تشغيل</button>
+                        </div>
+                        <textarea>SELECT اسم_المنتج, السعر 
+FROM منتجات 
+WHERE السعر > 2000;</textarea>
+                    </div>
+                    <div class="output-preview">
+                        <table border="1">
+                            <tr><th>اسم_المنتج</th><th>السعر</th></tr>
+                            <tr><td>لابتوب</td><td>2500.99</td></tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- تحديث البيانات -->
+        <section class="lesson-section">
+            <h2>تحديث البيانات</h2>
+            <div class="section-content">
+                <pre><code>UPDATE طلاب 
+SET صف = 'الثاني ثانوي' 
+WHERE عمر >= 16;</code></pre>
+                <div class="code-example">
+                    <div class="code-editor">
+                        <div class="buttons">
+                            <button class="copy-btn">نسخ الكود</button>
+                            <button class="run-btn">تشغيل</button>
+                        </div>
+                        <textarea>UPDATE منتجات
+SET السعر = السعر * 0.9
+WHERE الكمية > 20;</textarea>
+                    </div>
+                    <div class="output-preview">
+                        <p>تم تحديث 1 صفوف</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- الوصلات (Joins) -->
+        <section class="lesson-section">
+            <h2>الوصلات بين الجداول</h2>
+            <div class="section-content">
+                <pre><code>SELECT الطلاب.اسم, الدرجات.المادة
+FROM الطلاب
+INNER JOIN الدرجات 
+ON الطلاب.id = الدرجات.طالب_id;</code></pre>
+                <div class="code-example">
+                    <div class="code-editor">
+                        <div class="buttons">
+                            <button class="copy-btn">نسخ الكود</button>
+                            <button class="run-btn">تشغيل</button>
+                        </div>
+                        <textarea>SELECT o.رقم_الطلب, c.اسم_العميل
+FROM الطلبات o
+LEFT JOIN العملاء c
+ON o.عميل_id = c.id;</textarea>
+                    </div>
+                    <div class="output-preview">
+                        <table border="1">
+                            <tr><th>رقم_الطلب</th><th>اسم_العميل</th></tr>
+                            <tr><td>1001</td><td>محمد</td></tr>
+                            <tr><td>1002</td><td>فاطمة</td></tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- الإجراءات المخزنة -->
+        <section class="lesson-section">
+            <h2>الإجراءات المخزنة</h2>
+            <div class="section-content">
+                <pre><code>DELIMITER //
+CREATE PROCEDURE الحصولعلى_الطلاب()
+BEGIN
+    SELECT * FROM طلاب;
+END //
+DELIMITER ;</code></pre>
+                <div class="code-example">
+                    <div class="code-editor">
+                        <div class="buttons">
+                            <button class="copy-btn">نسخ الكود</button>
+                            <button class="run-btn">تشغيل</button>
+                        </div>
+                        <textarea>DELIMITER $$
+CREATE PROCEDURE تحديث_السعر(IN المنتج_id INT, IN النسبة DECIMAL)
+BEGIN
+    UPDATE منتجات
+    SET السعر = السعر * (1 + النسبة/100)
+    WHERE رقم_المنتج = المنتج_id;
+END $$
+DELIMITER ;</textarea>
+                    </div>
+                    <div class="output-preview">
+                        <p>تم إنشاء الإجراء المخزن بنجاح</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+          function toggleDropdown(event) {
+            event.stopPropagation();
+            const dropdown = event.target.closest('.dropdown').querySelector('.dropdown-menu');
+            dropdown.classList.toggle('show');
+        }
+
+        document.addEventListener('click', (event) => {
+            const isTrigger = event.target.closest('.dropdown-trigger');
+            const isDropdown = event.target.closest('.dropdown-menu');
+            
+            if (!isTrigger && !isDropdown) {
+                document.querySelectorAll('.dropdown-menu').forEach(dropdown => {
+                    dropdown.classList.remove('show');
+                });
+            }
+        });
+        // إدارة الفقرات القابلة للطي
+        document.querySelectorAll('.lesson-section h2').forEach(h2 => {
+            h2.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const section = h2.closest('.lesson-section');
+                section.classList.toggle('expanded');
+            });
+        });
+
+        // إغلاق الفقرات عند النقر خارجها
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.lesson-section')) {
+                document.querySelectorAll('.lesson-section').forEach(section => {
+                    section.classList.remove('expanded');
+                });
+            }
+        });
+
+        // دالة نسخ الكود
+        document.querySelectorAll('.copy-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const code = btn.parentElement.nextElementSibling.value;
+                navigator.clipboard.writeText(code);
+                btn.textContent = 'تم النسخ!';
+                setTimeout(() => btn.textContent = 'نسخ الكود', 2000);
+            });
+        });
+
+        // دالة تشغيل الكود
+        document.querySelectorAll('.run-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const output = this.closest('.code-example').querySelector('.output-preview');
+                const expectedOutput = this.closest('.code-editor').querySelector('textarea').dataset.output;
+                output.innerHTML = expectedOutput || 'تم تنفيذ الأمر بنجاح';
+            });
+        });
+    </script>
+</body>
+</html>

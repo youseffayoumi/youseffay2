@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML RoadMap - منصة التعليم البرمجي</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        body {
+            background: #0F172A;
+            color: #F8FAFC;
+            line-height: 1.8;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .header {
+            text-align: center;
+            padding: 4rem 0;
+            background: linear-gradient(135deg, #1E40AF 0%, #1E3A8A 100%);
+            border-radius: 0 0 30px 30px;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #60A5FA;
+        }
+
+        .roadmap-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .roadmap-card {
+            background: rgba(30, 41, 59, 0.8);
+            border-radius: 15px;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(71, 85, 105, 0.3);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .roadmap-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid #60A5FA;
+            padding-bottom: 1rem;
+        }
+
+        .card-icon {
+            width: 50px;
+            height: 50px;
+            background: #1E40AF;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 1rem;
+        }
+
+        .card-icon i {
+            font-size: 1.5rem;
+            color: #60A5FA;
+        }
+
+        .card-title {
+            font-size: 1.3rem;
+            color: #60A5FA;
+        }
+
+        .card-content ul {
+            list-style: none;
+            padding-right: 1rem;
+        }
+
+        .card-content li {
+            margin-bottom: 0.8rem;
+            position: relative;
+            padding-right: 1.5rem;
+        }
+
+        .card-content li::before {
+            content: "•";
+            color: #60A5FA;
+            position: absolute;
+            right: 0;
+            font-size: 1.2rem;
+        }
+
+        .progress-bar {
+            height: 4px;
+            background: rgba(96, 165, 250, 0.2);
+            border-radius: 2px;
+            margin: 1.5rem 0;
+        }
+
+        .progress {
+            height: 100%;
+            background: #60A5FA;
+            width: 75%;
+            border-radius: 2px;
+            transition: width 0.5s ease;
+        }
+
+        .language-switch {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1000;
+        }
+        
+        .language-btn {
+            padding: 15px 30px;
+            background: rgba(96, 165, 250, 0.2);
+            border: 2px solid #60A5FA;
+            border-radius: 30px;
+            color: #60A5FA;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            backdrop-filter: blur(5px);
+        }
+        
+        .language-btn:hover {
+            background: rgba(96, 165, 250, 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(96, 165, 250, 0.2);
+        }
+        
+        .language-btn i {
+            font-size: 1.3rem;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            .header {
+                padding: 2rem 0;
+            }
+            
+            .roadmap-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .language-switch {
+                top: 15px;
+                left: 15px;
+            }
+            
+            .language-btn {
+                padding: 12px 25px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- زر الانتقال إلى اللغة -->
+    <div class="language-switch">
+        <button class="language-btn" onclick="window.location.href='pageHTml1.html'">
+            <i class="fas fa-globe"></i>
+            انتقل إلى اللغة
+        </button>
+    </div>
+
+    <div class="header">
+        <div class="container">
+            <h1>خارطة طريق HTML</h1>
+            <p>ابدأ رحلتك في تعليم تطوير الويب من هنا</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="roadmap-grid">
+            <!-- الأساسيات -->
+            <div class="roadmap-card">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h2 class="card-title">الأساسيات</h2>
+                </div>
+                <div class="card-content">
+                    <ul>
+                        <li>بنية الملف HTML الأساسية</li>
+                        <li>العناصر الأساسية (العناوين، الفقرات)</li>
+                        <li>القوائم (مرتبة وغير مرتبة)</li>
+                        <li>الروابط والصور</li>
+                        <li>الجداول</li>
+                        <li>النماذج الأولية</li>
+                        <li>السمات العامة (Attributes)</li>
+                    </ul>
+                    <div class="progress-bar">
+                        <div class="progress" style="width: 85%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- العناصر الهيكلية -->
+            <div class="roadmap-card">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="fas fa-sitemap"></i>
+                    </div>
+                    <h2 class="card-title">العناصر الهيكلية</h2>
+                </div>
+                <div class="card-content">
+                    <ul>
+                        <li>Div و Span</li>
+                        <li>العناصر الدلالية في HTML5</li>
+                        <li>Header و Footer</li>
+                        <li>Nav و Section</li>
+                        <li>Article و Aside</li>
+                        <li>الهيكل التنظيمي للصفحة</li>
+                        <li>أنماط التنسيق الأساسية</li>
+                    </ul>
+                    <div class="progress-bar">
+                        <div class="progress" style="width: 75%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- النماذج -->
+            <div class="roadmap-card">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <h2 class="card-title">النماذج</h2>
+                </div>
+                <div class="card-content">
+                    <ul>
+                        <li>إنشاء النماذج المتقدمة</li>
+                        <li>أنواع الحقول (نص، بريد، كلمة مرور)</li>
+                        <li>القوائم المنسدلة والمتعددة</li>
+                        <li>أزرار الاختيار (Radio, Checkbox)</li>
+                        <li>التحقق من المدخلات</li>
+                        <li>إرسال البيانات إلى الخادم</li>
+                        <li>التعامل مع البيانات المعقدة</li>
+                    </ul>
+                    <div class="progress-bar">
+                        <div class="progress" style="width: 65%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- الوسائط المتعددة -->
+            <div class="roadmap-card">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="fas fa-photo-video"></i>
+                    </div>
+                    <h2 class="card-title">الوسائط المتعددة</h2>
+                </div>
+                <div class="card-content">
+                    <ul>
+                        <li>إضافة الصور بتنسيقات مختلفة</li>
+                        <li>دمج الفيديو والصوت</li>
+                        <li>استخدام Iframe للتضمين</li>
+                        <li>الرسومات باستخدام Canvas</li>
+                        <li>الرسومات المتجهية (SVG)</li>
+                        <li>التفاعل مع الوسائط</li>
+                        <li>تحسين أداء الوسائط</li>
+                    </ul>
+                    <div class="progress-bar">
+                        <div class="progress" style="width: 55%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- أفضل الممارسات -->
+            <div class="roadmap-card">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h2 class="card-title">أفضل الممارسات</h2>
+                </div>
+                <div class="card-content">
+                    <ul>
+                        <li>تحسين SEO لمحركات البحث</li>
+                        <li>إمكانية الوصول (Accessibility)</li>
+                        <li>تحسين الأداء والسرعة</li>
+                        <li>التوافق مع جميع المتصفحات</li>
+                        <li>أساسيات الأمان</li>
+                        <li>التحقق من صحة الكود</li>
+                        <li>التحديثات الحديثة في HTML</li>
+                    </ul>
+                    <div class="progress-bar">
+                        <div class="progress" style="width: 45%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

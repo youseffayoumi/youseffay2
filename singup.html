@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إنشاء حساب - المنصة البرمجية</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* أنماط مشتركة مع الصفحات الأخرى */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+            min-height: 100vh;
+            color: #F8FAFC;
+            line-height: 1.6;
+        }
+
+        .navbar {
+            background: rgba(30, 41, 59, 0.8);
+            backdrop-filter: blur(20px);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            gap: 1.5rem;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+        }
+
+        .auth-btn {
+            padding: 0.8rem 1.5rem;
+            border: 1px solid rgba(96, 165, 250, 0.3);
+            border-radius: 30px;
+            background: rgba(96, 165, 250, 0.1);
+            color: #60A5FA;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            text-decoration: none;
+        }
+
+        .auth-btn:hover {
+            background: rgba(96, 165, 250, 0.2);
+            transform: translateY(-1px);
+        }
+
+        /* أنماط خاصة بصفحة الإنشاء */
+        .register-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 100px 2rem 2rem;
+        }
+
+        .register-card {
+            background: rgba(30, 41, 59, 0.9);
+            backdrop-filter: blur(15px);
+            width: 100%;
+            max-width: 500px;
+            padding: 2.5rem;
+            border-radius: 20px;
+            border: 1px solid rgba(71, 85, 105, 0.3);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        .register-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .register-header h1 {
+            color: #60A5FA;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .register-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            position: relative;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 1rem 1rem 1rem 3rem;
+            background: rgba(15, 23, 42, 0.4);
+            border: 1px solid rgba(71, 85, 105, 0.3);
+            border-radius: 10px;
+            color: #F8FAFC;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #60A5FA;
+            box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.2);
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #64748B;
+            font-size: 1.2rem;
+        }
+
+        .register-button {
+            background: #60A5FA;
+            color: white;
+            padding: 1rem;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .register-button:hover {
+            background: #3B82F6;
+            transform: translateY(-2px);
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 1.5rem;
+            color: #94A3B8;
+        }
+
+        .login-link a {
+            color: #60A5FA;
+            text-decoration: none;
+            margin-right: 0.5rem;
+            transition: color 0.3s ease;
+        }
+
+        .login-link a:hover {
+            color: #3B82F6;
+        }
+
+        @media (max-width: 768px) {
+            .register-card {
+                padding: 1.5rem;
+            }
+            
+            .register-header h1 {
+                font-size: 1.7rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- شريط التنقل -->
+    <nav class="navbar">
+        <div class="nav-left">
+            <a href="project code.html" class="auth-btn">العودة للرئيسية</a>
+        </div>
+        <div class="nav-right">
+            <a href="login.html" class="auth-btn">تسجيل الدخول</a>
+        </div>
+    </nav>
+
+    <!-- محتوى صفحة الإنشاء -->
+    <div class="register-container">
+        <div class="register-card">
+            <div class="register-header">
+                <h1>إنشاء حساب جديد</h1>
+                <p>ابدأ رحلتك التعليمية معنا</p>
+            </div>
+
+            <form class="register-form">
+                <div class="form-group">
+                    <i class="fas fa-user input-icon"></i>
+                    <input type="text" class="form-input" placeholder="اسم المستخدم" required>
+                </div>
+
+                <div class="form-group">
+                    <i class="fas fa-envelope input-icon"></i>
+                    <input type="email" class="form-input" placeholder="البريد الإلكتروني" required>
+                </div>
+
+                <div class="form-group">
+                    <i class="fas fa-lock input-icon"></i>
+                    <input type="password" class="form-input" placeholder="كلمة المرور" required>
+                </div>
+
+                <div class="form-group">
+                    <i class="fas fa-lock input-icon"></i>
+                    <input type="password" class="form-input" placeholder="تأكيد كلمة المرور" required>
+                </div>
+
+                <button type="submit" class="register-button">إنشاء حساب</button>
+
+                <div class="login-link">
+                    <span>لديك حساب بالفعل؟</span>
+                    <a href="login.html">سجل الدخول الآن</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // معالجة إرسال النموذج
+        document.querySelector('.register-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            // يمكن إضافة منطق إنشاء الحساب هنا
+            window.location.href = 'index.html';
+        });
+    </script>
+</body>
+</html>

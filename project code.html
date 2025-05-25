@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة التعليم البرمجي الجامعي</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* التنسيقات العامة - نسخة محسنة */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+            min-height: 100vh;
+            color: #F8FAFC;
+            line-height: 1.6;
+        }
+
+        /* شريط التنقل - تصميم حديث */
+        .navbar {
+            background: rgba(30, 41, 59, 0.8);
+            backdrop-filter: blur(20px);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            gap: 1.5rem;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+        }
+
+        /* توزيع العناصر */
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .nav-center {
+            flex: 1;
+            max-width: 600px;
+        }
+
+        .nav-right {
+            display: flex;
+            gap: 1rem;
+        }
+
+        /* مربع البحث - تصميم متطور */
+        .search-container {
+            position: relative;
+            width: 100%;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 0.8rem 3rem;
+            border: 1px solid rgba(71, 85, 105, 0.3);
+            border-radius: 30px;
+            background: rgba(15, 23, 42, 0.4);
+            color: #F8FAFC;
+            font-size: 1rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .search-box:focus {
+            outline: none;
+            border-color: #60A5FA;
+            box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.2);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #94A3B8;
+        }
+
+        /* أزرار التسجيل - تصميم أنيق */
+        .auth-btn {
+            padding: 0.8rem 1.5rem;
+            border: 1px solid rgba(96, 165, 250, 0.3);
+            border-radius: 30px;
+            background: rgba(96, 165, 250, 0.1);
+            color: #60A5FA;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .auth-btn:hover {
+            background: rgba(96, 165, 250, 0.2);
+            transform: translateY(-1px);
+        }
+
+        /* القائمة المنسدلة - تصميم عصري */
+        .dropdown {
+            position: relative;
+        }
+
+        .menu-btn {
+            background: none;
+            border: none;
+            color: #94A3B8;
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .menu-btn:hover {
+            color: #60A5FA;
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            right: 0;
+            top: 120%;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 12px;
+            padding: 0.75rem;
+            min-width: 250px;
+            display: none;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            border: 1px solid rgba(71, 85, 105, 0.2);
+        }
+
+        .dropdown-menu.show {
+            display: block;
+            animation: slideIn 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .menu-item {
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: #CBD5E1;
+            font-size: 0.95rem;
+        }
+
+        .menu-item:hover {
+            background: rgba(96, 165, 250, 0.1);
+            color: #60A5FA;
+        }
+
+        /* بطاقات اللغات - تصميم احترافي */
+        .main-content {
+            padding: 120px 2rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .languages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .language-card {
+            background: rgba(30, 41, 59, 0.6);
+            padding: 2rem 1.5rem;
+            border-radius: 16px;
+            text-align: center;
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(71, 85, 105, 0.3);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+
+        .language-card:hover {
+            transform: translateY(-5px);
+            background: rgba(51, 65, 85, 0.7);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .language-card h3 {
+            color: #60A5FA;
+            margin-bottom: 0.75rem;
+            font-size: 1.4rem;
+        }
+
+        .language-card p {
+            color: #94A3B8;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        /* التجاوب مع الشاشات الصغيرة */
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 1rem;
+                flex-wrap: wrap;
+                gap: 1rem;
+            }
+            
+            .nav-center {
+                order: 3;
+                width: 100%;
+            }
+            
+            .auth-btn {
+                padding: 0.6rem 1rem;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+  <!-- شريط التنقل -->
+  <nav class="navbar">
+    <div class="nav-left">
+        <div class="dropdown">
+            <button class="menu-btn"><i class="fas fa-ellipsis-v"></i></button>
+            <div class="dropdown-menu" >
+                <nav class="nav-right">
+                <div class="menu-item" onclick="window.location.href='pageHTMLRodeMap.html'">HTML</div>
+                <div class="menu-item" onclick="window.location.href='pageCssRodeMap.html'">CSS</div>
+                <div class="menu-item" onclick="window.location.href = 'pageJSRodeMap.html'">JavaScript</div>
+                <div class="menu-item" onclick="window.location.href = 'pageJavaRodMap.html'">Java</div>
+                <div class="menu-item" onclick="window.location.href = 'pageReact1.html'">React</div>
+                <div class="menu-item" onclick="window.location.href = 'pageGo1.html'">Go</div>
+                <div class="menu-item" onclick="window.location.href = 'pageC1.html'">C</div>
+                <div class="menu-item" onclick="window.location.href = 'pageCsharp1.html'">C#</div>
+                <div class="menu-item" onclick="window.location.href = 'pageC++1.html'">C++</div>
+                <div class="menu-item" onclick="window.location.href = 'pageSql1.html'">SQL</div>
+                <div class="menu-item" onclick="window.location.href = 'pagePhp1.html'">PHP</div>
+                <div class="menu-item" onclick="window.location.href = 'pagePython1.html'">Python</div>
+                <div class="menu-item" onclick="window.location.href = 'pageBootstrap1.html'">Bootstrap</div>
+                <div class="menu-item" onclick="window.location.href = 'pageMySql1.html'">MySQL</div>
+                <div class="menu-item" onclick="window.location.href = 'pageTypeScript1.html'">TypeScript</div></nav>
+            </div>
+        </div>
+        <button class="auth-btn"  onclick="window.location.href = 'singup.html'">إنشاء حساب</button>
+    </div>
+
+    <div class="nav-center">
+        <div class="search-container">
+            <i class="fas fa-search search-icon"></i>
+            <input type="text" class="search-box" placeholder="ابحث عن لغة برمجية...">
+        </div>
+    </div>
+
+    <div class="nav-right">
+        <button class="auth-btn" onclick="window.location.href = 'login.html'" >تسجيل الدخول </button>
+        
+    </div>
+    <div class="nav-right">
+        <button class="auth-btn" onclick="window.location.href = 'CompetencesPage.html'" > عودة للصفحة الرئيسية </button>
+    </div>
+</nav>
+
+<!-- المحتوى الرئيسي -->
+<main class="main-content">
+    <div class="languages-grid">
+        <!-- HTML -->
+        <div class="language-card" onclick="window.location.href = 'pageHtml1.html'">
+            <h3 >HTML</h3>
+            <p>لغة ترميز النصوص التشعبية</p>
+           
+        </div>
+        
+        <!-- CSS -->
+        <div class="language-card"  onclick="window.location.href = 'pageCss1.html'">
+            <h3>CSS</h3>
+            <p>لغة تنسيق صفحات الويب</p>
+        </div>
+        
+        <!-- JavaScript -->
+        <div class="language-card"  onclick="window.location.href = 'pageJS1.html'">
+            <h3>JavaScript</h3>
+            <p>لغة برمجة لتطوير الويب</p>
+        </div>
+        
+
+        
+        <!-- React -->
+        <div class="language-card"  onclick="window.location.href = 'pageReact1.html'">
+            <h3>React</h3>
+            <p>مكتبة جافاسكريبت</p>
+        </div>
+                <!-- Java -->
+                <div class="language-card" onclick="window.location.href = 'pageJava1.html'">
+                    <h3 >Java</h3>
+                    <p>لغة برمجة كائنية التوجه</p>
+                </div>
+        
+        <!-- Go -->
+        <div class="language-card" onclick="window.location.href = 'pageGo1.html'">
+            <h3 >Go</h3>
+            <p>لغة برمجة أنظمة</p>
+        </div>
+        
+        <!-- C -->
+        <div class="language-card" onclick="window.location.href = 'pageC1.html'">
+            <h3 >C</h3>
+            <p>لغة برمجة نظامية</p>
+        </div>
+        
+        <!-- C# -->
+        <div class="language-card"  onclick="window.location.href = 'pageCsharp1.html'">
+            <h3>C#</h3>
+            <p>لغة برمجة من مايكروسوفت</p>
+        </div>
+        
+        <!-- C++ -->
+        <div class="language-card" onclick="window.location.href = 'pageC++1.html'">
+            <h3 >C++</h3>
+            <p>لغة برمجة أنظمة</p>
+        </div>
+        
+        <!-- SQL -->
+        <div class="language-card" onclick="window.location.href = 'pageSql1.html'">
+            <h3 >SQL</h3>
+            <p>لغة إدارة قواعد البيانات</p>
+        </div>
+        
+        <!-- PHP -->
+        <div class="language-card" onclick="window.location.href = 'pagePhp1.html'">
+            <h3 >PHP</h3>
+            <p>لغة برمجة خادمية</p>
+        </div>
+        
+        <!-- Python -->
+        <div class="language-card" onclick="window.location.href = 'pagePython1.html'">
+            <h3 >Python</h3>
+            <p>لغة برمجة متعددة الأغراض</p>
+        </div>
+        
+        <!-- Bootstrap -->
+        <div class="language-card"  onclick="window.location.href = 'pageBootstrap1.html'">
+            <h3>Bootstrap</h3>
+            <p>إطار عمل للتصميم</p>
+        </div>
+        
+        <!-- MySQL -->
+        <div class="language-card"  onclick="window.location.href = 'pageMySql1.html'">
+            <h3>MySQL</h3>
+            <p>نظام إدارة قواعد البيانات</p>
+        </div>
+        
+        <!-- TypeScript -->
+        <div class="language-card" onclick="window.location.href = 'pageTypeScript1.html'">
+            <h3 >TypeScript</h3>
+            <p>جافاسكريبت مع أنواع ثابتة</p>
+        </div>
+    </div>
+</main>
+
+<script>
+    // تفعيل القائمة المنسدلة
+    document.querySelector('.menu-btn').addEventListener('click', function(e) {
+        e.stopPropagation();
+        document.querySelector('.dropdown-menu').classList.toggle('show');
+    });
+
+    // إغلاق القوائم عند النقر خارجها
+    window.addEventListener('click', function() {
+        document.querySelector('.dropdown-menu').classList.remove('show');
+    });
+
+    // تفعيل شريط البحث
+    document.querySelector('.search-box').addEventListener('input', function(e) {
+        const searchTerm = e.target.value.trim().toLowerCase();
+        document.querySelectorAll('.language-card').forEach(card => {
+            const languageName = card.querySelector('h3').textContent.trim().toLowerCase();
+            if (searchTerm === '') {
+                card.style.display = '';
+            } else {
+                card.style.display = languageName === searchTerm ? '' : 'none';
+            }
+        });
+    });
+</script>
+</body>
+</html>

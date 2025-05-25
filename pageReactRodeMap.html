@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>خريطة طريق React</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* الأساسيات */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        body {
+            background: #0f172a;
+            color: #f8fafc;
+            line-height: 1.8;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            position: relative;
+        }
+
+        /* الترويسة */
+        .header {
+            text-align: center;
+            padding: 4rem 0;
+            background: linear-gradient(135deg, #1e40af 0%, #1e3a8a 100%);
+            border-radius: 0 0 30px 30px;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        /* تنسيقات زر اللغة المحدثة */
+        .lang-button {
+            position: absolute;
+            top: 1.5rem;
+            left: 1.5rem;
+            background: #4F46E5;
+            color: #FFFFFF;
+            border: none;
+            padding: 1rem 2.5rem;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+            font-weight: bold;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .lang-button:hover {
+            background: #4338CA;
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .lang-button::before {
+            content: "\f0ac";
+            font-family: "Font Awesome 5 Free";
+            font-weight: 900;
+            font-size: 1.2rem;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #60a5fa;
+        }
+
+        /* شبكة البطاقات */
+        .roadmap-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        /* بطاقة المسار */
+        .roadmap-card {
+            background: rgba(30, 41, 59, 0.9);
+            border-radius: 15px;
+            padding: 2rem;
+            border: 1px solid rgba(71, 85, 105, 0.3);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .roadmap-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+
+        /* ترويسة البطاقة */
+        .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #60a5fa;
+        }
+
+        .card-icon {
+            width: 50px;
+            height: 50px;
+            background: #1e40af;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 1rem;
+        }
+
+        .card-icon i {
+            font-size: 1.5rem;
+            color: #60a5fa;
+        }
+
+        .card-title {
+            font-size: 1.3rem;
+            color: #60a5fa;
+        }
+
+        /* محتوى البطاقة */
+        .card-content ul {
+            list-style: none;
+            padding-right: 1rem;
+        }
+
+        .card-content li {
+            margin-bottom: 0.8rem;
+            position: relative;
+            padding-right: 1.5rem;
+        }
+
+        .card-content li::before {
+            content: "•";
+            color: #60a5fa;
+            position: absolute;
+            right: 0;
+            font-size: 1.2rem;
+        }
+
+        /* شريط التقدم */
+        .progress-bar {
+            height: 4px;
+            background: rgba(96, 165, 250, 0.2);
+            border-radius: 2px;
+            margin: 1.5rem 0;
+        }
+
+        .progress {
+            height: 100%;
+            background: #60a5fa;
+            border-radius: 2px;
+            transition: width 0.5s ease;
+        }
+
+        /* التجاوب مع الشاشات الصغيرة */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            .header {
+                padding: 2rem 0;
+            }
+            
+            .roadmap-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .lang-button {
+                position: static;
+                margin: 0 auto 1.5rem;
+                width: fit-content;
+                padding: 0.8rem 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="container">
+            <button class="lang-button" onclick="window.location.href='pageReact1.html'">الانتقال الى اللغة</button>
+            <h1>خريطة طريق React الاحترافية</h1>
+            <p>دليل متكامل لإتقان React من الصفر إلى الاحتراف</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="roadmap-grid">
+            <!-- الأساسيات -->
+            <div class="roadmap-card">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="fab fa-react"></i>
+                    </div>
+                    <h2 class="card-title">الأساسيات</h2>
+                </div>
+                <div class="card-content">
+                    <ul>
+                        <li>المكونات (Components)</li>
+                        <li>JSX Syntax</li>
+                        <li>الخصائص (Props)</li>
+                        <li>الحالة (State)</li>
+                        <li>دورة الحياة</li>
+                    </ul>
+                    <div class="progress-bar">
+                        <div class="progress" style="width: 95%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- الخطافات -->
+            <div class="roadmap-card">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h2 class="card-title">الخطافات (Hooks)</h2>
+                </div>
+                <div class="card-content">
+                    <ul>
+                        <li>useState & useEffect</li>
+                        <li>useContext</li>
+                        <li>useReducer</li>
+                        <li>Custom Hooks</li>
+                        <li>Hooks Rules</li>
+                    </ul>
+                    <div class="progress-bar">
+                        <div class="progress" style="width: 85%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- التوجيه -->
+            <div class="roadmap-card">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="fas fa-route"></i>
+                    </div>
+                    <h2 class="card-title">التوجيه (Routing)</h2>
+                </div>
+                <div class="card-content">
+                    <ul>
+                        <li>React Router</li>
+                        <li>Dynamic Routing</li>
+                        <li>Nested Routes</li>
+                        <li>Auth Flow</li>
+                        <li>Lazy Loading</li>
+                    </ul>
+                    <div class="progress-bar">
+                        <div class="progress" style="width: 75%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- إدارة الحالة -->
+            <div class="roadmap-card">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <h2 class="card-title">إدارة الحالة</h2>
+                </div>
+                <div class="card-content">
+                    <ul>
+                        <li>Context API</li>
+                        <li>Redux Toolkit</li>
+                        <li>MobX</li>
+                        <li>Recoil</li>
+                        <li>Zustand</li>
+                    </ul>
+                    <div class="progress-bar">
+                        <div class="progress" style="width: 70%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- الأداء -->
+            <div class="roadmap-card">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="fas fa-tachometer-alt"></i>
+                    </div>
+                    <h2 class="card-title">تحسين الأداء</h2>
+                </div>
+                <div class="card-content">
+                    <ul>
+                        <li>Memoization</li>
+                        <li>Code Splitting</li>
+                        <li>Virtualization</li>
+                        <li>Windowing</li>
+                        <li>Profiling</li>
+                    </ul>
+                    <div class="progress-bar">
+                        <div class="progress" style="width: 65%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- الاختبار -->
+            <div class="roadmap-card">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="fas fa-vial"></i>
+                    </div>
+                    <h2 class="card-title">الاختبارات</h2>
+                </div>
+                <div class="card-content">
+                    <ul>
+                        <li>Jest</li>
+                        <li>React Testing Library</li>
+                        <li>Snapshot Testing</li>
+                        <li>E2E Testing</li>
+                        <li>Cypress</li>
+                    </ul>
+                    <div class="progress-bar">
+                        <div class="progress" style="width: 60%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
